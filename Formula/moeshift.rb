@@ -1,8 +1,8 @@
 class Moeshift < Formula
   desc "Local MoE inference on Apple Silicon with SSD expert streaming"
   homepage "https://github.com/davide-troiani/moeshift"
-  url "https://github.com/davide-troiani/moeshift/archive/refs/tags/v0.1.0-alpha.6.tar.gz"
-  sha256 "2a474a3f80ad2ea841aa040315bd8a06e1c61258c41e129bf63d51b271f7e38a"
+  url "https://github.com/davide-troiani/moeshift/archive/refs/tags/v0.1.0-alpha.7.tar.gz"
+  sha256 "acf1557ffd6ef44e06d6a4d64f7e8bad99acf7502f93db6968d23ddf29b396e3"
   license "MIT"
   head "https://github.com/davide-troiani/moeshift.git", branch: "main"
 
@@ -63,7 +63,7 @@ class Moeshift < Formula
   end
 
   def install
-    # Alpha 6 was tagged with the previous application version in its source.
+    # Some release tags retain an older application version in their source.
     if build.stable? && (buildpath/"moeshift-version.txt").read.strip != version.to_s
       inreplace "tools/server/moeshift-version.h.in", "@MOESHIFT_VERSION@", version.to_s
     end
