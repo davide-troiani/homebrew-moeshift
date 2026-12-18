@@ -1,8 +1,8 @@
 class Moeshift < Formula
   desc "Local MoE inference on Apple Silicon with SSD expert streaming"
   homepage "https://github.com/davide-troiani/moeshift"
-  url "https://github.com/davide-troiani/moeshift/archive/refs/tags/v0.1.0-alpha.11.tar.gz"
-  sha256 "17a1ea9caee25645a2d78fa1974d9264cc2bc8615d48998b5eff8518869c8fe7"
+  url "https://github.com/davide-troiani/moeshift/archive/refs/tags/v0.1.0-alpha.12.tar.gz"
+  sha256 "046fbe01b994e440e43a5b3d11142145f57d9864d9b7a22791c680f9d1d8f334"
   license "MIT"
   head "https://github.com/davide-troiani/moeshift.git", branch: "main"
 
@@ -128,9 +128,10 @@ class Moeshift < Formula
     PYTHON
     yaml_extension = shell_output("#{python} -c 'import yaml._yaml; print(yaml._yaml.__file__)'").strip
     assert_match "#{formula_opt_lib("libyaml")}/libyaml", shell_output("otool -L #{yaml_extension}")
+    gguf_path = (pkgshare/"gguf-py").to_s.dump
     system python, "-c", <<~PYTHON
       import sys
-      sys.path.insert(0, #{(pkgshare/"gguf-py").to_s.dump})
+      sys.path.insert(0, #{gguf_path})
       import numpy as np
       from gguf import GGUFWriter
       writer = GGUFWriter("tiny.gguf", "llama")
