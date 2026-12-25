@@ -1,8 +1,8 @@
 class Moeshift < Formula
   desc "Local MoE inference on Apple Silicon with SSD expert streaming"
   homepage "https://github.com/davide-troiani/moeshift"
-  url "https://github.com/davide-troiani/moeshift/archive/refs/tags/v0.1.0-alpha.12.tar.gz"
-  sha256 "046fbe01b994e440e43a5b3d11142145f57d9864d9b7a22791c680f9d1d8f334"
+  url "https://github.com/davide-troiani/moeshift/archive/refs/tags/v0.1.0-alpha.13.tar.gz"
+  sha256 "8d9f3b265824670e9b31136dc77cd4420682e87d1ff994665f514cb96d26e910"
   license "MIT"
   head "https://github.com/davide-troiani/moeshift.git", branch: "main"
 
